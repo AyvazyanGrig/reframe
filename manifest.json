@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Reframe — իմ ընտրած պրոֆիլը",
+  "version": "0.2.0",
+  "description": "Ընտրած թեմաներով որոնումներ, AI-ի հարցումների պատրաստում և արդյունքների անձնական օրագիր։",
+  "permissions": ["storage", "alarms"],
+  "optional_permissions": ["proxy"],
+  "optional_host_permissions": ["https://nym.com/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "Բացել Reframe-ը"},
+  "options_page": "dashboard.html",
+  "incognito": "not_allowed"
+}

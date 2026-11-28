@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reframe · Իմ ընտրած պրոֆիլը</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" type="module"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">r.</span><span>reframe<small>Իմ ընտրած պրոֆիլը</small></span></a>
+  <nav aria-label="Բաժիններ">
+    <a href="#profile"><span>01</span> Պրոֆիլ</a>
+    <a href="#nym"><span>↗</span> Nym կապ</a>
+    <a href="#queue"><span>02</span> Օրվա հերթ</a>
+    <a href="#ai"><span>03</span> AI-ի համատեքստ</a>
+    <a href="#observations"><span>04</span> Դիտարկումներ</a>
+    <a href="#data"><span>05</span> Իմ տվյալները</a>
+  </nav>
+  <div class="side-note"><span class="dot"></span> Տվյալները՝ այս սարքում<p>Պրոֆիլն ու օրագիրը պահվում են տեղային։ Գործարկված որոնումները փոխանցվում են ընտրված ծառայությանը։</p><small>Nym SOCKS5 աջակցություն · 0.2</small></div>
+</aside>
+<main id="top">
+  <header class="topline"><span>ԱՆՁՆԱԿԱՆ ԹՎԱՅԻՆ ՄԻՋԱՎԱՅՐ</span><span id="today"></span></header>
+  <section class="hero">
+    <div><p class="eyebrow">ՆՈՐ ՆԱԽԸՆՏՐՈՒԹՅՈՒՆՆԵՐ, ՀԵՏԵՎՈՂԱԿԱՆ ՔԱՅԼԵՐ</p><h1>Դու ես ընտրում՝<br>ինչն է առաջնային։</h1><p>Ընտրած թեմաներով որոնումներ և AI-ի համար պատրաստված համատեքստ՝ քո վերահսկողությամբ։</p></div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><span class="orbit-center">r.</span><i></i></div>
+  </section>
+  <div class="status-strip"><div><span id="auto-dot" class="dot gray"></span><strong id="auto-status">Ավտոմատը՝ անջատված</strong><small id="timezone"></small></div><button id="pause" class="button quiet" type="button">Դադարեցնել ավտոմատը</button></div>
+  <div id="boot-warning" role="alert" class="automation-option"><p>Էջը բեռնվում է։ Եթե այս գրությունը մնում է և պահպանումը չի աշխատում, բացիր էջը տեղադրված ընդլայնման պատկերակով։ dashboard.html ֆայլը պանակից բացելը բավարար չէ։ Տեղադրումը՝ chrome://extensions → Developer mode → Load unpacked → reframe պանակ։</p></div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div class="metrics">
+    <div><span>Ընտրած թեմաներ</span><strong id="topic-count">0</strong></div>
+    <div><span>Այսօր բացված որոնումներ</span><strong id="opened-count">0</strong></div>
+    <div><span>Այսօրվա մնացած փորձերը</span><strong id="remaining-count">0</strong></div>
+  </div>
+  <section id="profile" class="card">
+    <div class="section-heading"><div><p class="eyebrow">01 / ՈՒՂՂՈՒԹՅՈՒՆ</p><h2>Ի՞նչ պրոֆիլ ես ընտրում։</h2></div><span id="save-status" class="tag">Չի լրացվել</span></div>
+    <p class="muted">Այստեղ նշիր այն համատեքստն ու թեմաները, որոնք ուզում ես առաջնահերթ դարձնել։ Դրանք քո ընտրությունն են, ոչ ծրագրի եզրակացությունները քո մասին։</p>
+    <form id="profile-form">
+      <label for="role">Աշխատանքային համատեքստ <small>ոչ պարտադիր</small></label>
+      <input id="role" name="role" maxlength="240" placeholder="Օրինակ՝ ճարտարապետություն և ինտերիերի դիզայն">
+      <label for="topics">Առաջնահերթ թեմաներ <small>մինչև 12 թեմա, ամեն մեկը՝ նոր տողով</small></label>
+      <textarea id="topics" name="topics" rows="4" maxlength="1400" required placeholder="Քաղաքային այգեգործություն&#10;Լուսանկարչություն&#10;Ճապոնական խոհանոց"></textarea>
+      <div class="form-grid"><fieldset><legend>Որտե՞ղ որոնել</legend><label class="check"><input id="google" type="checkbox" checked> Google</label><label class="check"><input id="youtube" type="checkbox" checked> YouTube</label></fieldset>
+      <div><label for="provider">AI ծառայություն</label><select id="provider"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select></div></div>
+      <div class="form-grid three"><div><label for="daily-limit">Օրական առավելագույնը</label><select id="daily-limit"><option value="1">1 որոնում</option><option value="2">2 որոնում</option><option value="3" selected>3 որոնում</option><option value="4">4 որոնում</option><option value="5">5 որոնում</option><option value="6">6 որոնում</option></select></div><div><label for="start">Սկիզբ</label><input id="start" type="time" value="10:00" required></div><div><label for="end">Ավարտ</label><input id="end" type="time" value="20:00" required></div></div>
+      <label class="check"><input id="gradual" type="checkbox" checked> Աստիճանաբար ավելացնել՝ առաջին 3 օրը 1, հաջորդ 4 օրը մինչև 2, հետո՝ ընտրած սահմանաչափը։</label>
+      <div class="automation-option"><label class="check"><input id="auto-enabled" type="checkbox"><strong>Միացնել որոնումների ավտոմատ բացումը</strong></label><p>Նշված ժամերի ընթացքում կբացվեն Google/YouTube-ի որոնման ներդիրներ՝ այս դիտարկիչի հաշիվներով։ Ներդիրները բաց կմնան։ Ծրագիրը տեսանյութ չի դիտում և AI-ին հաղորդագրություն չի ուղարկում։</p></div>
+      <div class="row"><button id="save-profile" class="button primary" type="submit" disabled>Պահպանել ընտրությունը <span aria-hidden="true">↗</span></button><small id="dirty-note" class="muted">Փոփոխությունները կիրառվում են պահպանելուց հետո։</small></div>
+    </form>
+  </section>
+  <section id="nym" class="card">
+    <div class="section-heading"><div><p class="eyebrow">ՑԱՆՑԱՅԻՆ ԿԱՊ / NYM SOCKS5</p><h2>Միացնել տեղային Nym հաճախորդին</h2></div><span id="nym-status" class="tag">Անջատված է</span></div>
+    <p class="muted">Սա կապ է համակարգչում արդեն աշխատող Nym SOCKS5 հաճախորդին։ Nym ծրագիրը պետք է առանձին տեղադրել և գործարկել։ Այստեղ recovery phrase, գաղտնաբառ կամ վճարման տվյալներ չեն մուտքագրվում։</p>
+    <div class="automation-option"><p><strong>Միացնելը փոխում է այս Chrome/Edge պրոֆիլի բոլոր կայքերի proxy երթուղին։</strong> Տեղային localhost էջերը բացառված են։ SOCKS5-ի անհասանելիության դեպքում կայքերը կարող են չբացվել, մինչև այստեղ անջատես երթուղին։</p></div>
+    <label for="nym-port">Nym հաճախորդի SOCKS5 պորտը</label><input id="nym-port" type="number" min="1" max="65535" step="1" value="1080">
+    <p class="footnote">Հասցեն ֆիքսված է՝ 127.0.0.1 (այս համակարգիչը)։ Պորտը վերցրու քո Nym հաճախորդի իրական կարգավորումից։ 1080-ը միայն օրինակ է։</p>
+    <div class="row wrap"><button id="nym-connect" class="button primary" type="button">Միացնել և ստուգել</button><button id="nym-check" class="button quiet" type="button">Կրկին ստուգել կապը</button><button id="nym-disconnect" class="button quiet" type="button">Անջատել երթուղին</button></div>
+    <p id="nym-detail" class="footnote">Երթուղին դեռ միացված չէ։</p>
+    <details><summary>Կարգավորում և ստուգման սահմանները</summary>
+      <p>1. Գործարկիր Nym-ի տեղային SOCKS5 հաճախորդը՝ պաշտոնական կարգավորումներով։ 2. Այստեղ նշիր նրա պորտը։ 3. Սեղմիր «Միացնել և ստուգել» և թույլատրի Chrome-ի հարցումը։ 4. Միայն դրանից հետո միացրու որոնումների ավտոմատը։</p>
+      <p>Ստուգումը HEAD հարցում է ուղարկում nym.com-ին՝ առանց հաշվի կամ թեմաների։ Այն ստուգում է կիրառված proxy երթուղով HTTPS հասանելիությունը, բայց չի ապացուցում, որ տեղային ծրագիրը հենց Nym-ն է կամ օգտագործում է Mixnet ռեժիմը։ Դա հաստատիր Nym-ի ծրագրում։</p>
+      <p>NymVPN-ի Geo Exclusion proxy-ն կարող է որոշ ուղղություններ ուղարկել VPN-ից դուրս։ Այն մի օգտագործիր որպես բոլոր ուղղությունների Mixnet պաշտպանության հաստատում։ Սովորական համակարգային NymVPN օգտագործելու համար այս proxy բաժինը միացնելը պարտադիր չէ։</p>
+      <p>Երթուղին վերաբերում է դիտարկիչի վեբ հարցումներին․ սա ամբողջ համակարգչի VPN կամ ընդհանուր kill switch չէ։ Մուտք գործած Google/AI հաշիվները շարունակում են ճանաչել քեզ։</p>
+      <div class="resource-grid"><a href="https://nym.com/download/windows" target="_blank" rel="noreferrer noopener">Պաշտոնական NymVPN՝ Windows-ի համար ↗</a><a href="https://nym.com/docs/developers/clients/socks5/setup" target="_blank" rel="noreferrer noopener">Տեղային Nym SOCKS5 հաճախորդի կարգավորում ↗</a></div>
+    </details>
+  </section>
+  <section id="queue" class="card">
+    <div class="section-heading"><div><p class="eyebrow">02 / ԱՄԵՆՕՐՅԱ ԱԿՏԻՎՈՒԹՅՈՒՆ</p><h2>Այսօրվա որոնումները</h2></div><button id="refresh" class="button quiet" type="button">Թարմացնել</button></div>
+    <p class="muted">Կարող ես բացել ձեռքով կամ միացնել ավտոմատը։ Նշված ժամը ավտոմատ գործարկման պահն է․ բաց թողնված ժամից 10 րոպե անց որոնումը չի գործարկվի ավտոմատ։</p>
+    <div id="task-list" class="task-list"></div>
+    <p class="footnote">Ավտոմատը աշխատում է բաց դիտարկիչով։ Որոնման բացումը չի հաստատում, որ ծառայությունը փոխել է քո պրոֆիլը։ Մուտք գործած հաշիվն ու ծառայության ակտիվության կարգավորումները ազդում են արդյունքի վրա։</p>
+    <details><summary>Տվյալների և նախընտրությունների ուղղակի կառավարում</summary><div class="resource-grid">
+      <a href="https://myactivity.google.com/" target="_blank" rel="noreferrer noopener">Google · պահպանված ակտիվություն ↗</a><a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer noopener">Google · գովազդի թեմաներ ↗</a><a href="https://www.youtube.com/feed/history" target="_blank" rel="noreferrer noopener">YouTube · դիտումների պատմություն ↗</a><a href="https://chatgpt.com/" target="_blank" rel="noreferrer noopener">ChatGPT · Settings → Personalization ↗</a>
+    </div><p class="muted">YouTube-ում «Not interested» և «Don't recommend channel» ընտրանքները օգնում են կառավարել առաջարկությունները։ Google-ի գովազդային նախընտրությունները և YouTube-ի առաջարկությունները տարբեր կարգավորումներ են։</p></details>
+  </section>
+  <section id="ai" class="card">
+    <div class="section-heading"><div><p class="eyebrow">03 / AI-Ի ՀԱՄԱՏԵՔՍՏ</p><h2>Հարցումներն էլ են ընտրություն։</h2></div><span class="tag">Ձեռքով ուղարկում</span></div>
+    <p class="muted">Վերանայիր տեքստը, պատճենիր և ինքդ ուղարկիր ընտրված ծառայությանը։ Պատճենելը չի փոխում AI-ի հիշողությունը։</p>
+    <div class="ai-grid"><div><label for="profile-prompt">Նախընտրելի պրոֆիլի փոխանցում</label><textarea id="profile-prompt" rows="9" readonly placeholder="Նախ պահպանիր թեմաները։"></textarea><button class="button quiet copy" data-copy="profile-prompt" type="button">Պատճենել պրոֆիլի տեքստը</button></div><div><label for="daily-prompt">Այսօրվա թեմատիկ հարցումը</label><textarea id="daily-prompt" rows="9" readonly placeholder="Նախ պահպանիր թեմաները։"></textarea><button class="button quiet copy" data-copy="daily-prompt" type="button">Պատճենել հարցումը</button></div></div>
+    <button id="open-ai" class="button primary" type="button">Բացել ChatGPT-ը ↗</button>
+    <details><summary>Ի՞նչ կարող է փոխվել AI-ում։</summary><p>Տեքստը կարող է ուղղորդել պատասխանը և, ծառայության հնարավորություններից ու կարգավորումներից կախված, հետագա անհատականացումը։ Այն չի ջնջում նախկին հարցումները և չի «վերավարժեցնում» հիմնական մոդելը։ ChatGPT-ի պահպանված հիշողությունն ու զրույցների պատմությունը պետք է առանձին վերանայել։ Հիշողությունը ամբողջությամբ տեսանելի լինելու երաշխիք չկա։</p></details>
+  </section>
+  <section id="observations" class="card">
+    <div class="section-heading"><div><p class="eyebrow">04 / ՔՈ ՏԵՍԱԾ ԱՐԴՅՈՒՆՔԸ</p><h2>Գրանցիր փոփոխությունները։</h2></div><span class="tag">Ձեռքով դիտարկում</span></div>
+    <p class="muted">Նույն ծառայությունում պարբերաբար դիտիր նույն քանակի առաջարկություն և նշիր՝ քանիսն են համապատասխանում ընտրած թեմաներին։ Սա քո նմուշն է, ոչ հարթակի ներքին պրոֆիլի չափում։</p>
+    <form id="observation-form"><div class="form-grid three"><div><label for="obs-service">Ծառայություն</label><select id="obs-service"><option value="youtube">YouTube</option><option value="google">Google</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select></div><div><label for="obs-total">Դիտարկված քանակ</label><input id="obs-total" type="number" min="1" max="100" value="10" required></div><div><label for="obs-matches">Համապատասխանող քանակ</label><input id="obs-matches" type="number" min="0" max="100" value="0" required></div></div><label for="obs-notes">Նշում <small>օրինակ՝ YouTube-ի գլխավոր էջի առաջին 10 տեսանյութերը</small></label><input id="obs-notes" maxlength="1000"><button class="button quiet" type="submit">Ավելացնել դիտարկում</button></form>
+    <div class="table-wrap"><table><caption class="sr-only">Իմ դիտարկումները</caption><thead><tr><th>Ամսաթիվ</th><th>Ծառայություն</th><th>Համապատասխանում է</th><th>Նշում</th></tr></thead><tbody id="observation-list"></tbody></table></div>
+  </section>
+  <section id="data" class="card">
+    <div class="section-heading"><div><p class="eyebrow">05 / ՏՎՅԱԼՆԵՐԻ ՎԵՐԱՀՍԿՈՒՄ</p><h2>Պրոֆիլդ՝ քո մոտ։</h2></div></div>
+    <p class="muted">Ընդլայնումը պատմություն, cookie կամ զրույցներ չի կարդում։ Պահուստային JSON-ը պարունակում է քո մուտքագրած պրոֆիլը, որոնումների տեղային օրագիրն ու դիտարկումները։ Ներմուծելուց հետո ավտոմատը մնում է անջատված։</p>
+    <div class="row wrap"><button id="export" class="button quiet" type="button">Արտահանել JSON</button><button id="import" class="button quiet" type="button">Ներմուծել JSON</button><button id="reset" class="button danger" type="button">Մաքրել ընդլայնման տվյալները</button><input id="import-file" type="file" accept="application/json,.json" hidden></div>
+    <details><summary>Վերջին որոնումների օրագիրը</summary><ol id="event-list" class="event-list"></ol></details>
+  </section>
+  <footer><strong>Սահմանափակ ազդեցություն, տեսանելի գործողություններ։</strong><p>Յուրաքանչյուր հարթակ առանձին է աշխատում։ Նոր ազդակները չեն երաշխավորում հին տվյալների հեռացում կամ ցանկալի եզրակացություն։</p><p>Պաշտոնական տեղեկություններ՝ <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noreferrer noopener">ChatGPT հիշողություն</a> · <a href="https://support.google.com/youtube/answer/6342839?hl=en" target="_blank" rel="noreferrer noopener">YouTube առաջարկություններ</a> · <a href="https://support.google.com/My-Ad-Center-Help/answer/12155451?hl=en" target="_blank" rel="noreferrer noopener">Google գովազդային նախընտրություններ</a></p></footer>
+</main>
+</body></html>
